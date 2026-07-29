@@ -150,25 +150,30 @@
         <span id="close-ai" style="cursor:pointer;">✖</span>
     </div>
 
-    <div class="ai-body">
+   <div class="ai-body">
 
-        <div id="chat-box">
+    <div id="chat-box">
 
-            <div class="bot-message">
-                👋 Hello! Welcome to MyStore.
-            </div>
-
-            <div class="bot-message">
-                Ask me anything.
-            </div>
-
+        <div class="bot-message">
+            👋 Hello! Welcome to MyStore.
         </div>
 
-        <button onclick="location.href='/products'">🛍 Products</button>
-        <button onclick="location.href='/cart'">🛒 Cart</button>
-        <button onclick="location.href='/my_orders'">📦 My Orders</button>
+        <div class="bot-message">
+            Ask me about products, orders, delivery, or returns!
+        </div>
 
     </div>
+
+    <div class="chat-input-row">
+        <input type="text" id="chat-input" placeholder="Type a message..." onkeypress="if(event.key==='Enter'){sendChatMessage();}">
+        <button id="chat-send" onclick="sendChatMessage()">➤</button>
+    </div>
+
+    <button onclick="location.href='/products'">🛍 Products</button>
+    <button onclick="location.href='/cart'">🛒 Cart</button>
+    <button onclick="location.href='/my_orders'">📦 My Orders</button>
+
+</div>
 
 </div>
 

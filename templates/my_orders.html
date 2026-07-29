@@ -21,11 +21,15 @@
         {% if orders %}
             <div class="product-grid">
                 {% for order in orders %}
-                <div class="product-card">
-                    <h3>{{ order.product_name }}</h3>
-                    <p>₹{{ order.price }}</p>
-                    <p style="color:#555; font-size:13px;">Delivery: {{ order.address }}</p>
-                </div>
+                <div class="product-card" style="text-align:left;">
+    <h3>{{ order.product_name }}</h3>
+    <p>₹{{ order.price }}</p>
+    <p style="color:#555; font-size:13px;">
+        📍 {{ order.address }}, {{ order.city }} - {{ order.pincode }}<br>
+        📞 {{ order.phone }}<br>
+        💳 {{ order.payment_method }}
+    </p>
+</div>
                 {% endfor %}
             </div>
         {% else %}
