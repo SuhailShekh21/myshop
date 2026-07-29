@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Friends Store</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <div class="navbar">
+        <a href="/" class="brand">Friends Store</a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/products">Products</a>
+            <a href="/cart">Cart</a>
+            <a href="/login">Login</a>
+        </div>
+    </div>
+   <div class="hero">
+    <h1>Shop Smart, Live Better</h1>
+    <p>Best quality products at unbeatable prices</p>
+    <a href="/products" class="btn-primary">Shop Now</a>
+</div>
+
+<!-- Floating AI Button -->
+<div id="ai-button">🤖</div>
+
+<!-- AI Popup -->
+<div id="ai-popup">
+    <div class="ai-header">
+    <span>🤖 My AI</span>
+
+    <span id="close-ai" style="cursor:pointer;">✖</span>
+</div>
+
+    <div class="ai-body">
+        <div id="chat-box">
+
+    <div class="bot-message">
+        👋 Hello! Welcome to MyStore.<br></br>
+    </div>
+
+    <div class="bot-message">
+             Ask me anything.
+    </div>
+
+</div>
+        <button onclick="location.href='/products'">🛍 Products</button>
+        <button onclick="location.href='/cart'">🛒 Cart</button>
+        <button onclick="location.href='/my_orders'">📦 My Orders</button>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

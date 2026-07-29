@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Placed</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <div class="navbar">
+        <a href="/" class="brand">MyStore</a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/products">Products</a>
+            <a href="/cart">Cart</a>
+            <a href="/login">Login</a>
+        </div>
+    </div>
+    <div class="container" style="text-align:center;">
+        <h1>🎉 Order Placed Successfully!</h1>
+        <p>Thank you for shopping with us.</p>
+        <a href="/products" class="btn-primary" style="margin-top:20px; display:inline-block;">Continue Shopping</a>
+    </div>
+</body>
+</html>
