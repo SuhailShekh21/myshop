@@ -2,53 +2,177 @@
 <html>
 <head>
     <title>Friends Store</title>
+
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
+
 <body>
-    <div class="navbar">
-        <a href="/" class="brand">Friends Store</a>
-        <div class="nav-links">
-            <a href="/">Home</a>
-            <a href="/products">Products</a>
-            <a href="/cart">Cart</a>
-            <a href="/login">Login</a>
-        </div>
+
+<div class="navbar">
+    <a href="/" class="brand">Friends Store</a>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/products">Products</a>
+        <a href="/cart">Cart</a>
+        <a href="/login">Login</a>
     </div>
-   <div class="hero">
-    <h1>Shop Smart, Live Better</h1>
-    <p>Best quality products at unbeatable prices</p>
-    <a href="/products" class="btn-primary">Shop Now</a>
 </div>
+
+
+<!-- HERO SLIDER -->
+
+<div id="homeSlider"
+     class="carousel slide carousel-fade"
+     data-bs-ride="carousel"
+     data-bs-interval="3000">
+
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#homeSlider" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#homeSlider" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#homeSlider" data-bs-slide-to="2"></button>
+    </div>
+
+    <div class="carousel-inner">
+
+        <!-- Slide 1 -->
+
+        <div class="carousel-item active">
+
+            <img src="{{ url_for('static', filename='images/suhel.png') }}"
+                 class="d-block w-100"
+                 style="height:100vh; object-fit:cover;">
+
+            <div class="carousel-caption d-flex flex-column justify-content-center h-100">
+
+                <h1 class="display-2 fw-bold">
+                    Shop Smart, Live Better
+                </h1>
+
+                <p class="fs-4">
+                    Best quality products at unbeatable prices
+                </p>
+
+                <a href="/products" class="btn btn-danger btn-lg">
+                    Shop Now
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Slide 2 -->
+
+        <div class="carousel-item">
+
+            <img src="{{ url_for('static', filename='images/helo.png') }}"
+                 class="d-block w-100"
+                 style="height:100vh; object-fit:cover;">
+
+            <div class="carousel-caption d-flex flex-column justify-content-center h-100">
+
+                <h1 class="display-2 fw-bold">
+                    New Fashion Collection
+                </h1>
+
+                <p class="fs-4">
+                    Discover amazing products every day
+                </p>
+
+                <a href="/products" class="btn btn-danger btn-lg">
+                    Shop Now
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Slide 3 -->
+
+        <div class="carousel-item">
+
+            <img src="{{ url_for('static', filename='images/dukan.png') }}"
+                 class="d-block w-100"
+                 style="height:100vh; object-fit:cover;">
+
+            <div class="carousel-caption d-flex flex-column justify-content-center h-100">
+
+                <h1 class="display-2 fw-bold">
+                    Fast Delivery
+                </h1>
+
+                <p class="fs-4">
+                    Order today and receive it quickly
+                </p>
+
+                <a href="/products" class="btn btn-danger btn-lg">
+                    Shop Now
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <button class="carousel-control-prev"
+            type="button"
+            data-bs-target="#homeSlider"
+            data-bs-slide="prev">
+
+        <span class="carousel-control-prev-icon"></span>
+
+    </button>
+
+    <button class="carousel-control-next"
+            type="button"
+            data-bs-target="#homeSlider"
+            data-bs-slide="next">
+
+        <span class="carousel-control-next-icon"></span>
+
+    </button>
+
+</div>
+
 
 <!-- Floating AI Button -->
+
 <div id="ai-button">🤖</div>
 
-<!-- AI Popup -->
 <div id="ai-popup">
-    <div class="ai-header">
-    <span>🤖 My AI</span>
 
-    <span id="close-ai" style="cursor:pointer;">✖</span>
-</div>
+    <div class="ai-header">
+        <span>🤖 My AI</span>
+        <span id="close-ai" style="cursor:pointer;">✖</span>
+    </div>
 
     <div class="ai-body">
+
         <div id="chat-box">
 
-    <div class="bot-message">
-        👋 Hello! Welcome to MyStore.<br></br>
-    </div>
+            <div class="bot-message">
+                👋 Hello! Welcome to MyStore.
+            </div>
 
-    <div class="bot-message">
-             Ask me anything.
-    </div>
+            <div class="bot-message">
+                Ask me anything.
+            </div>
 
-</div>
+        </div>
+
         <button onclick="location.href='/products'">🛍 Products</button>
         <button onclick="location.href='/cart'">🛒 Cart</button>
         <button onclick="location.href='/my_orders'">📦 My Orders</button>
+
     </div>
+
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 <script src="{{ url_for('static', filename='script.js') }}"></script>
 

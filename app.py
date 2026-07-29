@@ -107,11 +107,11 @@ def admin_panel():
 def admin_add_product():
     name = request.form['name']
     price = request.form['price']
-    new_product = Product(name=name, price=int(price))
+    image = request.form['image']
+    new_product = Product(name=name, price=int(price), image=image)
     db.session.add(new_product)
     db.session.commit()
     return redirect(url_for('admin_panel'))
-
 @app.route('/admin/delete/<int:product_id>')
 def admin_delete_product(product_id):
     product = Product.query.get(product_id)
