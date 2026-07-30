@@ -6,6 +6,19 @@ app = Flask(__name__)
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///store.db'
 app.secret_key = 'mysecretkey123'
 db = SQLAlchemy(app)
+with app.app_context():
+    db.create_all()
+
+    if Product.query.count() == 0:
+        products = [
+            Product(name="Wireless Headphones", price=1499, image="headphone.jpg"),
+            Product(name="Smart Watch", price=2999, image="watch.jpg"),
+            Product(name="Laptop Bag", price=799, image="bag.jpg"),
+            Product(name="Bluetooth Speaker", price=1999, image="speaker.jpg"),
+        ]
+
+        db.session.add_all(products)
+        db.session.commit()
 
 class Product(db.Model):
     id = db.Column(db.Integer, primary_key=True)

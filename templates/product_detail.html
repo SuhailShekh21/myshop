@@ -22,7 +22,11 @@
 
     <div class="container">
         <div class="product-card" style="max-width:400px; margin:0 auto 40px auto;">
-            <img src="{{ url_for('static', filename='images/' + product.image) }}" style="width:100%; border-radius:8px; margin-bottom:15px;">
+            {% if product.image %}
+<img src="{{ url_for('static', filename='images/' + product.image) }}" style="width:100%; border-radius:8px; margin-bottom:15px;">
+{% else %}
+<div class="img-placeholder" style="height:200px;">Product Image</div>
+{% endif %}
             <h3>{{ product.name }}</h3>
             <p>₹{{ product.price }}</p>
             <p>⭐ {{ avg_rating }} / 5 ({{ reviews|length }} reviews)</p>
