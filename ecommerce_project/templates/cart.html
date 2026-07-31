@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cart</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <div class="navbar">
+        <a href="/" class="brand">MyStore</a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/products">Products</a>
+            <a href="/cart">Cart</a>
+            <a href="/login">Login</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>Your Cart</h1>
+        {% if cart_items %}
+            <div class="product-grid">
+                {% for item in cart_items %}
+                <div class="product-card">
+    <div class="img-placeholder">Product Image</div>
+    <h3>{{ item.name }}</h3>
+    <p>₹{{ item.price }}</p>
+    <a href="{{ url_for('remove_from_cart', product_id=item.id) }}"><button style="background:#dc3545;">Remove</button></a>
+</div>
+                {% endfor %}
+            </div>
+            <div class="cart-total">Total: ₹{{ total }}</div>
+            <div style="text-align:center; margin-top:20px;">
+    <a href="/checkout"><button style="background:#ff6b6b; color:white; border:none; padding:14px 40px; border-radius:25px; font-weight:600; cursor:pointer;">Proceed to Checkout</button></a>
+</div>
+        {% else %}
+            <p style="text-align:center;">Cart abhi khali hai.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

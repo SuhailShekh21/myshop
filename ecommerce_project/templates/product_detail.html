@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ product.name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <a href="/" class="brand">MyStore</a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/products">Products</a>
+            <a href="/cart">Cart</a>
+            {% if session.username %}
+                <a href="/my_orders">My Orders</a>
+                <a href="/logout">Logout</a>
+            {% else %}
+                <a href="/login">Login</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="product-card" style="max-width:400px; margin:0 auto 40px auto;">
+            {% if product.image %}
+<img src="{{ url_for('static', filename='images/' + product.image) }}" style="width:100%; border-radius:8px; margin-bottom:15px;">
+{% else %}
+<div class="img-placeholder" style="height:200px;">Product Image</div>
+{% endif %}
+            <h3>{{ product.name }}</h3>
+            <p>₹{{ product.price }}</p>
+            <p>⭐ {{ avg_rating }} / 5 ({{ reviews|length }} reviews)</p>
+            <a href="{{ url_for('add_to_cart', product_id=product.id) }}"><button>Add to Cart</button></a>
+        </div>
+
+        <h1>Reviews</h1>
+
+        {% if session.username %}
+        <div class="form-box" style="margin-bottom:30px;">
+            <h1 style="font-size:18px;">Write a Review</h1>
+            <form method="POST">
+                <select name="rating" style="width:100%; padding:12px; margin-bottom:15px; border-radius:8px; border:1px solid #ddd;">
+                    <option value="5">⭐⭐⭐⭐⭐ (5)</option>
+                    <option value="4">⭐⭐⭐⭐ (4)</option>
+                    <option value="3">⭐⭐⭐ (3)</option>
+                    <option value="2">⭐⭐ (2)</option>
+                    <option value="1">⭐ (1)</option>
+                </select>
+                <input type="text" name="comment" placeholder="Write your review..." required>
+                <button type="submit">Submit Review</button>
+            </form>
+        </div>
+        {% else %}
+        <p style="text-align:center;"><a href="/login">Login</a> to write a review</p>
+        {% endif %}
+
+        {% for review in reviews %}
+        <div class="product-card" style="text-align:left; margin-bottom:15px;">
+            <strong>{{ review.username }}</strong> — {{ '⭐' * review.rating }}
+            <p style="margin-top:8px;">{{ review.comment }}</p>
+        </div>
+        {% else %}
+        <p style="text-align:center;">Abhi koi review nahi hai. Pehla review tum likho!</p>
+        {% endfor %}
+    </div>
+</body>
+</html>

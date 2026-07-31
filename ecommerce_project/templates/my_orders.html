@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Orders</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <div class="navbar">
+        <a href="/" class="brand">MyStore</a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/products">Products</a>
+            <a href="/cart">Cart</a>
+            <a href="/my_orders">My Orders</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+    <div class="container">
+        <h1>My Orders</h1>
+        {% if orders %}
+            <div class="product-grid">
+                {% for order in orders %}
+                <div class="product-card" style="text-align:left;">
+    <h3>{{ order.product_name }}</h3>
+    <p>₹{{ order.price }}</p>
+    <p style="color:#555; font-size:13px;">
+        📍 {{ order.address }}, {{ order.city }} - {{ order.pincode }}<br>
+        📞 {{ order.phone }}<br>
+        💳 {{ order.payment_method }}
+    </p>
+</div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p style="text-align:center;">Koi orders nahi hain abhi.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

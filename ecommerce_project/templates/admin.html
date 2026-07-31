@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <div class="navbar">
+        <a href="/" class="brand">MyStore</a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/products">Products</a>
+            <a href="/cart">Cart</a>
+            <a href="/admin/logout" style="color:#ff6b6b;">Admin Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>Admin Panel</h1>
+
+        <div class="form-box" style="margin-bottom:40px;">
+            <h1 style="font-size:20px;">Add New Product</h1>
+            <form method="POST" action="/admin/add">
+    <input type="text" name="name" placeholder="Product Name" required>
+    <input type="number" name="price" placeholder="Price" required>
+    <input type="text" name="image" placeholder="Image filename (e.g. headphones.jpg)" required>
+    <button type="submit">Add Product</button>
+</form>
+        </div>
+
+        <div class="product-grid">
+            {% for product in products %}
+            <div class="product-card">
+                <div class="img-placeholder">Product Image</div>
+                <h3>{{ product.name }}</h3>
+                <p>₹{{ product.price }}</p>
+                <a href="{{ url_for('admin_delete_product', product_id=product.id) }}"><button style="background:#dc3545;">Delete</button></a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
